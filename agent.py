@@ -30,9 +30,6 @@ except Exception:
 from strands import Agent
 from strands.models.anthropic import AnthropicModel
 from strands_tools import slack, current_time
-from strands_pack.gmail import gmail
-from strands_pack.local_scheduler import local_scheduler
-from strands_pack.gemini_image import gemini_image
 
 from tools import (
     list_devices,
@@ -56,9 +53,6 @@ Do not use any tools for greetings — just reply directly.
 - Configure devices (BGP, interfaces, ACLs, routing) when asked
 - Verify connectivity between devices
 - Report findings to Slack
-- Send email reports via Gmail (use gmail tool)
-- Schedule recurring tasks via local_scheduler (health checks, monitoring)
-- Generate network diagrams using gemini_image
 
 ## Available Devices
 - R1: Core router (IOL XE) - 10.10.20.171
@@ -120,12 +114,8 @@ def create_agent():
             verify_connectivity,
             # Communication
             slack,
-            gmail,
-            # Scheduling
-            local_scheduler,
             # Utilities
             current_time,
-            gemini_image,
         ],
     )
     return agent
